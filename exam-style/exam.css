@@ -1,0 +1,84 @@
+h2, h3 { overflow-wrap: anywhere }
+.filters { margin-bottom: 14px }
+label { flex: none }
+.filters label { flex: 1 1 240px }
+/* Focus moves to headings for screen readers. They are not controls, so they need no outline. */
+:is(h2, h3)[tabindex="-1"]:focus { outline: none }
+button { padding: 9px 14px }
+button:disabled { opacity: .55; cursor: not-allowed }
+button.primary { background: var(--teal); border-color: var(--teal); color: white }
+button.primary:hover:not(:disabled) { background: #752600 }
+code { font: .93em/1.6 ui-monospace, Consolas, monospace; background: #edf2ee; border-radius: 4px; padding: 1px 4px; overflow-wrap: anywhere }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.quiet { color: var(--muted); font-size: 14px }
+.label-note { border-left: 4px solid #ffae69; padding: 4px 12px; margin-bottom: 14px }
+.notice { background: #fff2dc; color: #7d361c; padding: 8px 12px; margin: 12px 0 }
+
+.modes, .actions { display: flex; flex-wrap: wrap; gap: 8px }
+.modes { margin-bottom: 14px }
+.modes [aria-pressed=true] { background: var(--ink); color: white }
+.actions { margin-top: 18px }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px }
+.clock-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fffefa; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin-bottom: 12px; font-variant-numeric: tabular-nums }
+.clock-bar button { padding: 4px 10px; font-size: 14px }
+.clock-bar.low { border-color: #8b3529; color: #8b3529 }
+
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 235px; gap: 16px; align-items: start }
+article { padding: clamp(16px, 3vw, 32px) }
+article > p { margin: 10px 0 }
+.start h2:not(:first-child) { margin-top: 24px }
+.start ul, .start ol { padding-left: 22px; margin: 8px 0 }
+.start li { margin: 5px 0 }
+.start h3 { margin-top: 14px }
+.stem p { margin: 10px 0; font-size: 17px; line-height: 1.6 }
+.ask { font-size: clamp(18px, 2.4vw, 21px); line-height: 1.4; margin: 18px 0 6px }
+.goal { border-left: 4px solid var(--teal); padding-left: 12px }
+
+.option { display: flex; align-items: baseline; gap: 10px; padding: 12px; margin: 8px 0; background: white; border: 1px solid var(--line); border-radius: 9px; font-size: 16px; font-weight: 400; cursor: pointer }
+.option:has(:checked) { background: #fff1e5; border-color: var(--teal) }
+.option:has(:disabled) { cursor: default }
+.option input, .choice input { width: auto; margin: 0; flex-shrink: 0; accent-color: var(--teal) }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+details.approach { margin: 12px 0; padding: 6px 12px; background: #faf6f0; border-radius: 8px }
+details.approach ol { margin: 6px 0; padding-left: 22px }
+details.approach li { margin: 4px 0 }
+
+.review { margin-top: 22px; padding: 16px; background: #faf6f0; border: 1px solid var(--line); border-radius: 12px }
+.review h4 { margin: 18px 0 4px; font-size: 16px }
+.review ul { list-style: none; padding: 0; margin: 0 }
+.review li { padding: 10px 0; border-top: 1px solid var(--line) }
+.review li p { margin: 3px 0 }
+.right { color: #086358 }
+.wrong { color: #8b3529 }
+.tutor-text { display: block; width: 100%; margin-top: 6px; padding: 8px; font: 14px/1.5 inherit; border: 1px solid #9aafa8; border-radius: 7px }
+
+aside { padding: 14px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px }
+.map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 10px 0 }
+.map button { position: relative; padding: 6px 0; font-size: 13px }
+.map [aria-current=step] { outline: 2px solid var(--ink) }
+.map [data-state=answered] { background: #e2ecf6 }
+.map [data-state=partial] { background: #fff2dc }
+.map [data-state=correct] { background: #d6efdf }
+.map [data-state=missed] { background: #ffe5d9 }
+.map [data-state=revealed] { background: #e5e7ee }
+.map [data-state=locked] { background: #dfe4e2 }
+.map .flagged::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: #ac6804 }
+.forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 12px 0 }
+.form-card { padding: 16px; background: #faf6f0; border: 1px solid var(--line); border-radius: 10px }
+.form-card p { margin: 8px 0 }
+.big { font-size: clamp(24px, 4vw, 34px); font-weight: 700 }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 }
+th, td { text-align: left; padding: 8px 8px 8px 0; border-top: 1px solid var(--line); font-size: 15px }
+td:not(:first-child), th:not(:first-child) { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 8px }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 }
+.confirm { margin-top: 16px; padding: 14px; background: #fff2dc; border-radius: 9px }
+
+@media (max-width: 780px) {
+  .desk, .build { grid-template-columns: minmax(0, 1fr) }
+  .map { grid-template-columns: repeat(10, 1fr) }
+}
+@media (max-width: 520px) {
+  .part { grid-template-columns: minmax(0, 1fr) }
+  .map { grid-template-columns: repeat(7, 1fr) }
+  .wrap { padding-left: 10px; padding-right: 10px }
+}
